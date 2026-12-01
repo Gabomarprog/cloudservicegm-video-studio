@@ -55,7 +55,13 @@ jobs:
         shell: bash
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
-            echo "FFmpeg no está en la imagen; instalando con más margen y reintentos."
+            echo "FFmpeg no está en la imagen; evitando el mirror Azure que presenta descargas lentas."
+            if [ -f /etc/apt/apt-mirrors.txt ]; then
+              sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+              echo "Mirrors APT restantes:"
+              cat /etc/apt/apt-mirrors.txt
+            fi
+            sudo dpkg --configure -a
             APT_OPTS=(-o Acquire::Retries=5 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 -o DPkg::Use-Pty=0)
             timeout --signal=TERM --kill-after=30s 600s sudo apt-get "${APT_OPTS[@]}" update
             timeout --signal=TERM --kill-after=30s 600s sudo apt-get "${APT_OPTS[@]}" install -y --no-install-recommends ffmpeg
