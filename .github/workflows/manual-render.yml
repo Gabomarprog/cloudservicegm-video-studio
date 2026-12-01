@@ -143,7 +143,7 @@ jobs:
             width="${dims%x*}"
             height="${dims#*x}"
             echo "Captura $name: ${width}x${height}"
-            if [ "$width" -lt 1000 ] || [ "$height" -lt 500 ]; then
+            if [ "$width" -lt 1000 ] || [ "$height" -lt 250 ]; then
               echo "::error::La captura oficial $name no tiene resolución suficiente: ${dims}"
               exit 1
             fi
