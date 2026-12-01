@@ -221,7 +221,7 @@ def _css():
       transform-origin:50% 50%;will-change:transform
     }
     .cp-zoom img{
-      display:block;width:100%;height:100%;object-fit:contain;
+      display:block;width:100%;height:100%;object-fit:cover;
       object-position:center center;background:#fff
     }
     .cp-focus{
