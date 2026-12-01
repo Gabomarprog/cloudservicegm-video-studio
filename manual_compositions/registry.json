@@ -28,6 +28,13 @@
       "topic": "Administrar certificados SSL gratuitos de Let's Encrypt desde un VPS con paneles web",
       "description": "Continuación del video sobre SSL a cero dólares: control del VPS, administración desde un panel web, referencias visuales a cPanel, aaPanel, ISPConfig y HestiaCP, gestión de certificados Let's Encrypt, renovación y aclaración de que el VPS no es obligatorio si el hosting ya incluye SSL.",
       "status": "ready"
+    },
+    {
+      "id": "cpanel-ssl-guide",
+      "title": "Cómo activar un certificado SSL gratis desde cPanel",
+      "topic": "Tutorial real para solicitar un certificado Let's Encrypt desde el asistente SSL/TLS de cPanel",
+      "description": "Video tutorial con capturas originales de cPanel Support para la interfaz unificada v134+: acceso a Wizard, selección del dominio y botón Let's Encrypt Certificate. Incluye comprobación HTTPS en un navegador real y la aclaración de que el proveedor debe habilitar AutoSSL y configurar Let's Encrypt.",
+      "status": "ready"
     }
   ]
 }
