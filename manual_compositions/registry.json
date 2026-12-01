@@ -35,6 +35,13 @@
       "topic": "Tutorial real para solicitar un certificado Let's Encrypt desde el asistente SSL/TLS de cPanel",
       "description": "Tutorial visual con capturas reales del flujo cPanel v134+: pestaña Wizard, selección del dominio y botón Let's Encrypt Certificate, más una captura real de la vista SSL/TLS Status para comprobar certificados AutoSSL. Incluye la aclaración de que el proveedor debe habilitar SSL Host Installer, AutoSSL y Let's Encrypt.",
       "status": "ready"
+    },
+    {
+      "id": "cpanel-ssl-guide-closeups",
+      "title": "Cómo activar SSL gratis en cPanel — tutorial con zoom real",
+      "topic": "Tutorial visual actualizado de cPanel 134+ para seleccionar un dominio y solicitar Let's Encrypt desde SSL/TLS Certificates",
+      "description": "Segunda versión del tutorial cPanel. Utiliza capturas originales del soporte oficial de cPanel, descargadas al renderizar. Interfaz amplia en formato vertical, zoom progresivo al área de cada paso y resaltado de controles; sin interfaces recreadas ni simuladas. El guion se mantiene igual al aprobado.",
+      "status": "ready"
     }
   ]
 }
