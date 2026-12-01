@@ -111,7 +111,7 @@ def build_design(duration, words, groups, title):
             "source": "CPANEL SUPPORT · REQUISITOS DEL PROVEEDOR",
             "focus": (83, 42, 16, 10),
             "target": (0.62, 0.50),
-            "zoom": 2.8,
+            "zoom": 3.2,
             "image_position": "center top",
             "step": "AJUSTE DEL PROVEEDOR"
         },
