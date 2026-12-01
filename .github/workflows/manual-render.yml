@@ -120,6 +120,40 @@ jobs:
           cp node_modules/gsap/dist/gsap.min.js render-project/assets/gsap.min.js
           cp node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2 render-project/assets/anton.woff2
           cp narration.wav render-project/assets/narration.wav
+      - name: Download official cPanel screenshots
+        if: ${{ inputs.composition_id == 'cpanel-ssl-guide-closeups' }}
+        shell: bash
+        run: |
+          mkdir -p render-project/assets/cpanel
+          download_image() {
+            local name="$1"
+            local url="$2"
+            local raw="/tmp/${name}.source"
+            local out="render-project/assets/cpanel/${name}.png"
+            echo "Descargando captura oficial de cPanel: $name"
+            curl --http1.1 --fail --silent --show-error --location \
+              --retry 5 --retry-all-errors --retry-delay 3 --retry-max-time 120 \
+              --connect-timeout 20 --max-time 180 "$url" --output "$raw"
+            test -s "$raw"
+            ffmpeg -hide_banner -loglevel error -y -i "$raw" \
+              -frames:v 1 -update 1 "$out"
+            test -s "$out"
+            local dims width height
+            dims="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$out")"
+            width="${dims%x*}"
+            height="${dims#*x}"
+            echo "Captura $name: ${width}x${height}"
+            if [ "$width" -lt 1000 ] || [ "$height" -lt 500 ]; then
+              echo "::error::La captura oficial $name no tiene resolución suficiente: ${dims}"
+              exit 1
+            fi
+            rm -f "$raw"
+          }
+          # Interfaz unificada: artículo oficial de soporte cPanel actualizado 1 abril 2026.
+          download_image "unified-interface" "https://support.cpanel.net/hc/article_attachments/39103254642583"
+          # Selección del dominio y elección de Let's Encrypt: artículo oficial cPanel del 16 julio 2026.
+          download_image "domain-selection" "https://support.cpanel.net/hc/article_attachments/41133286120215"
+          download_image "lets-encrypt-selection" "https://support.cpanel.net/hc/article_attachments/41133286120471"
       - name: Build hand-authored composition
         env:
           TITLE: ${{ inputs.title }}
