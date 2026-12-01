@@ -18,9 +18,10 @@ def build_design(duration, words, groups, title):
             "image": "unified-interface.png",
             "alt": "Captura oficial de cPanel de la interfaz unificada SSL/TLS Certificates",
             "source": "CPANEL SUPPORT · INTERFAZ UNIFICADA · 2026",
-            "focus": (48, 23, 38, 13),
-            "origin": "50% 24%",
-            "zoom": 1.55,
+            "focus": (1, 0, 8, 7),
+            "origin": "4% 4%",
+            "zoom": 2.6,
+            "image_position": "center top",
             "step": "INTERFAZ REAL"
         },
         {
@@ -30,9 +31,10 @@ def build_design(duration, words, groups, title):
             "image": "domain-selection.png",
             "alt": "Captura oficial de cPanel con la lista de dominios para AutoSSL",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
-            "focus": (8, 63, 24, 21),
-            "origin": "19% 73%",
-            "zoom": 1.8,
+            "focus": (2, 7, 30, 11),
+            "origin": "17% 12%",
+            "zoom": 1.75,
+            "image_position": "left top",
             "step": "PREPARA EL DOMINIO"
         },
         {
@@ -42,9 +44,10 @@ def build_design(duration, words, groups, title):
             "image": "unified-interface.png",
             "alt": "Captura oficial de la página unificada SSL/TLS Certificates de cPanel",
             "source": "CPANEL SUPPORT · INTERFAZ 134+",
-            "focus": (42, 18, 38, 14),
-            "origin": "53% 24%",
-            "zoom": 1.7,
+            "focus": (82, 42, 17, 10),
+            "origin": "90% 47%",
+            "zoom": 2.2,
+            "image_position": "center top",
             "step": "SECURITY → SSL/TLS"
         },
         {
@@ -54,9 +57,10 @@ def build_design(duration, words, groups, title):
             "image": "domain-selection.png",
             "alt": "Captura oficial cPanel 134 mostrando la selección del dominio para AutoSSL",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
-            "focus": (7, 62, 25, 23),
-            "origin": "18% 72%",
-            "zoom": 1.95,
+            "focus": (2, 18, 3.8, 70),
+            "origin": "4% 54%",
+            "zoom": 2.2,
+            "image_position": "left center",
             "step": "DOMINIO + DCV"
         },
         {
@@ -66,21 +70,23 @@ def build_design(duration, words, groups, title):
             "image": "lets-encrypt-selection.png",
             "alt": "Captura oficial de cPanel donde se selecciona el certificado gratuito Let's Encrypt",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
-            "focus": (25, 43, 53, 24),
-            "origin": "52% 54%",
-            "zoom": 1.85,
+            "focus": (17, 28, 80, 40),
+            "origin": "58% 50%",
+            "zoom": 1.25,
+            "image_position": "right center",
             "step": "LET'S ENCRYPT"
         },
         {
             "label": "VALIDACIÓN",
             "headline": "CPANEL COMPRUEBA EL DOMINIO",
             "detail": "Cuando la validación termina correctamente, el asistente permite emitir el certificado",
-            "image": "lets-encrypt-selection.png",
-            "alt": "Captura oficial de cPanel sobre la selección y emisión de Let's Encrypt",
-            "source": "CPANEL SUPPORT · FLUJO 134+",
-            "focus": (30, 48, 48, 22),
-            "origin": "55% 56%",
-            "zoom": 1.75,
+            "image": "domain-selection.png",
+            "alt": "Captura oficial de cPanel 134 con la selección de dominios que inicia la validación DCV",
+            "source": "CPANEL SUPPORT · 16 JUL 2026",
+            "focus": (2, 18, 3.8, 70),
+            "origin": "4% 54%",
+            "zoom": 1.8,
+            "image_position": "left center",
             "step": "VALIDACIÓN DCV"
         },
         {
@@ -90,21 +96,23 @@ def build_design(duration, words, groups, title):
             "image": "unified-interface.png",
             "alt": "Captura oficial cPanel de la interfaz unificada de certificados y estado SSL",
             "source": "CPANEL SUPPORT · 2026",
-            "focus": (51, 42, 36, 20),
-            "origin": "66% 52%",
-            "zoom": 1.7,
+            "focus": (8, 1, 7, 7),
+            "origin": "11% 4%",
+            "zoom": 3.0,
+            "image_position": "center top",
             "step": "ESTADO DEL CERTIFICADO"
         },
         {
             "label": "SI NO APARECE LA OPCIÓN",
             "headline": "TU PROVEEDOR DEBE HABILITARLA",
             "detail": "Necesita SSL Host Installer, AutoSSL y Let's Encrypt como proveedor",
-            "image": "lets-encrypt-selection.png",
-            "alt": "Captura oficial del selector de Let's Encrypt cuya disponibilidad depende del proveedor",
+            "image": "unified-interface.png",
+            "alt": "Captura oficial de la opción Let's Encrypt en la interfaz unificada de cPanel",
             "source": "CPANEL SUPPORT · REQUISITOS DEL PROVEEDOR",
-            "focus": (25, 43, 53, 24),
-            "origin": "52% 54%",
-            "zoom": 1.6,
+            "focus": (82, 42, 17, 10),
+            "origin": "90% 47%",
+            "zoom": 1.5,
+            "image_position": "center top",
             "step": "CONFIGURACIÓN EN WHM"
         },
     ]
@@ -247,6 +255,7 @@ def _visual(item):
     x, y, w, h = item["focus"]
     image = item["image"]
     alt = item["alt"].replace('"', "&quot;")
+    image_position = item.get("image_position", "center center")
     source = item["source"]
     step = item["step"]
     footnote = ""
@@ -263,7 +272,7 @@ def _visual(item):
         '<div class="cp-visual"><div class="cp-layout">'
         f'<div class="cp-proof">{source}</div>'
         '<div class="cp-frame"><div class="cp-viewport">'
-        f'<div class="cp-zoom"><img src="assets/cpanel/{image}" alt="{alt}"/>'
+        f'<div class="cp-zoom"><img src="assets/cpanel/{image}" alt="{alt}" style="object-position:{image_position}"/>'
         f'{focus}</div><div class="cp-step">{step}</div></div></div>'
         f'{footnote}</div></div>'
     )
