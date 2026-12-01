@@ -1,8 +1,9 @@
 """Tutorial visual con capturas reales de cPanel: solicitar Let's Encrypt desde SSL/TLS Certificates."""
 from __future__ import annotations
 
-# Capturas originales de la documentación/soporte de cPanel y una comprobación
-# de navegador real. No se recrean ni se simulan pantallas del panel.
+# Capturas reales de la documentación y soporte de cPanel. La escena final
+# usa una captura real de la vista SSL/TLS Status de un proveedor. No se recrea
+# ni se simula ninguna pantalla del panel.
 CPANEL_WIZARD = "https://support.cpanel.net/hc/article_attachments/39103254642583"
 CPANEL_DOMAIN_SELECT = "https://support.cpanel.net/hc/article_attachments/41133286120215"
 CPANEL_LE_ACTION = "https://support.cpanel.net/hc/article_attachments/41133286120471"
