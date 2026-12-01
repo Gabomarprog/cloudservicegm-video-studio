@@ -6,7 +6,7 @@ from __future__ import annotations
 CPANEL_WIZARD = "https://support.cpanel.net/hc/article_attachments/39103254642583"
 CPANEL_DOMAIN_SELECT = "https://support.cpanel.net/hc/article_attachments/41133286120215"
 CPANEL_LE_ACTION = "https://support.cpanel.net/hc/article_attachments/41133286120471"
-BROWSER_SECURE = "https://help.upguard.com/hubfs/Knowledge%20Base%20Import/downloads_intercomcdn_comio228519174dda45a6b5c076392feeedf4bimage-2.png"
+CPANEL_STATUS = "https://ilimitadohost.com/hosting/index.php/images/kb/809_cpanel_new_ssl_status_domains_table_icons.jpg"
 
 def build_design(duration, words, groups, title):
     cuts = [0, .12, .245, .385, .525, .675, .805, .91, 1]
@@ -17,7 +17,7 @@ def build_design(duration, words, groups, title):
         ("PASO 1", "SELECCIONA TU DOMINIO", "Marca el dominio que quieres proteger y continúa"),
         ("PASO 2", "ELIGE LET'S ENCRYPT CERTIFICATE", "Esta opción debe estar habilitada por el proveedor de hosting"),
         ("VALIDACIÓN", "CPANEL COMPRUEBA EL DOMINIO", "Si la validación es correcta, solicita e instala el certificado"),
-        ("COMPROBACIÓN FINAL", "VERIFICA QUE CARGUE POR HTTPS", "Comprueba la conexión segura desde el navegador"),
+        ("COMPROBACIÓN FINAL", "REVISA EL ESTADO DEL CERTIFICADO", "La vista SSL/TLS Status permite comprobar qué dominios ya están protegidos"),
         ("UN DETALLE IMPORTANTE", "¿NO APARECE LET'S ENCRYPT?", "Tu proveedor debe habilitar AutoSSL y configurarlo con Let's Encrypt"),
     ]
     scenes = []
@@ -121,12 +121,12 @@ def _css():
     .cp-browser-check b{color:#65e3d6}
     """
 
-def _screen(url, alt, extra="", overlays=""):
+def _screen(url, alt, extra="", overlays="", source="Captura real · cPanel / soporte oficial"):
     return (
         f'<div class="cp-art"><div class="cp-stage">'
         f'<div class="cp-screen {extra}"><img src="{url}" alt="{alt}" loading="eager"/>'
         f'{overlays}</div>'
-        f'<div class="cp-auth">Captura real · cPanel / soporte oficial</div>'
+        f'<div class="cp-auth">{source}</div>'
         f'</div></div>'
     )
 
@@ -174,13 +174,12 @@ def _visual(i):
             '<div class="cp-step">VALIDACIÓN DEL DOMINIO</div>'
         )
     if i == 6:
-        return (
-            '<div class="cp-art"><div class="cp-stage">'
-            '<div class="cp-screen browser"><img src="' + BROWSER_SECURE +
-            '" alt="Captura real del navegador mostrando conexión segura y certificado válido"/>'
-            '<div class="cp-browser-check">COMPRUEBA LA CONEXIÓN: <b>HTTPS ACTIVO</b></div></div>'
-            '<div class="cp-auth">Ejemplo real de comprobación en navegador</div>'
-            '</div></div>'
+        return _screen(
+            CPANEL_STATUS,
+            "Captura de una interfaz real de cPanel SSL/TLS Status con dominios marcados como AutoSSL Domain Validated",
+            "wide",
+            '<div class="cp-step">SSL INSTALADO</div>',
+            "Captura real · estado SSL/TLS de cPanel"
         )
     return _screen(
         CPANEL_WIZARD,
