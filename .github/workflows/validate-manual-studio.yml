@@ -33,6 +33,9 @@ jobs:
         run: |
           python - <<'PY'
           import time, urllib.request
+          from pathlib import Path
+          outdir=Path("cpanel-screenshots")
+          outdir.mkdir(exist_ok=True)
           sources = {
               "unified-interface": "https://support.cpanel.net/hc/article_attachments/39103254642583",
               "domain-selection": "https://support.cpanel.net/hc/article_attachments/41133286120215",
@@ -46,6 +49,7 @@ jobs:
                           data = response.read()
                           print(f"CPANEL_ASSET {name} status={response.status} type={response.headers.get('Content-Type')} bytes={len(data)} final_url={response.geturl()}")
                           print(f"CPANEL_ASSET_PREFIX {name} {data[:48].hex()} {data[:120]!r}")
+                          (outdir / f"{name}.png").write_bytes(data)
                       break
                   except Exception as exc:
                       print(f"CPANEL_ASSET_RETRY {name} attempt={attempt+1} error={exc}")
@@ -53,6 +57,12 @@ jobs:
                           raise
                       time.sleep(2 ** attempt)
           PY
+      - name: Upload real cPanel screenshots for visual QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpanel-official-screenshot-preview
+          path: cpanel-screenshots/*.png
+          retention-days: 1
       - name: Validate registry and execute each composition design
         run: |
           python - <<'PY'
