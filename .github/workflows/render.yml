@@ -36,9 +36,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar herramientas de render
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak-ng
+          echo "Evitando el mirror Azure lento antes de instalar herramientas de render."
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+            cat /etc/apt/apt-mirrors.txt
+          fi
+          sudo dpkg --configure -a
+          APT_OPTS=(-o Acquire::Retries=5 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 -o DPkg::Use-Pty=0)
+          timeout --signal=TERM --kill-after=30s 600s sudo apt-get "${APT_OPTS[@]}" update
+          timeout --signal=TERM --kill-after=30s 600s sudo apt-get "${APT_OPTS[@]}" install -y --no-install-recommends ffmpeg espeak-ng
           ffmpeg -version
       - name: Instalar compiladores para Qwen
         if: ${{ inputs.audio_url == '' }}
