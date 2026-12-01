@@ -32,7 +32,7 @@ def build_design(duration, words, groups, title):
             "alt": "Captura oficial de cPanel con la lista de dominios para AutoSSL",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
             "focus": (1, 7, 42, 13),
-            "target": (0.48, 0.44),
+            "target": (0.38, 0.38),
             "zoom": 1.45,
             "image_position": "left top",
             "step": "PREPARA EL DOMINIO"
@@ -45,7 +45,7 @@ def build_design(duration, words, groups, title):
             "alt": "Captura oficial de la página unificada SSL/TLS Certificates de cPanel",
             "source": "CPANEL SUPPORT · INTERFAZ 134+",
             "focus": (0, 0, 10, 8),
-            "target": (0.30, 0.20),
+            "target": (0.23, 0.20),
             "zoom": 1.9,
             "image_position": "center top",
             "step": "SECURITY → SSL/TLS"
@@ -58,7 +58,7 @@ def build_design(duration, words, groups, title):
             "alt": "Captura oficial cPanel 134 mostrando la selección del dominio para AutoSSL",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
             "focus": (2, 22, 7, 24),
-            "target": (0.28, 0.48),
+            "target": (0.18, 0.48),
             "zoom": 1.9,
             "image_position": "left top",
             "step": "DOMINIO + DCV"
@@ -84,7 +84,7 @@ def build_design(duration, words, groups, title):
             "alt": "Captura oficial de cPanel 134 con la selección de dominios que inicia la validación DCV",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
             "focus": (2, 22, 7, 24),
-            "target": (0.30, 0.48),
+            "target": (0.18, 0.48),
             "zoom": 1.8,
             "image_position": "left top",
             "step": "VALIDACIÓN DCV"
@@ -110,8 +110,8 @@ def build_design(duration, words, groups, title):
             "alt": "Captura oficial de la opción Let's Encrypt en la interfaz unificada de cPanel",
             "source": "CPANEL SUPPORT · REQUISITOS DEL PROVEEDOR",
             "focus": (83, 42, 16, 10),
-            "target": (0.62, 0.48),
-            "zoom": 1.6,
+            "target": (0.62, 0.50),
+            "zoom": 2.8,
             "image_position": "center top",
             "step": "AJUSTE DEL PROVEEDOR"
         },
