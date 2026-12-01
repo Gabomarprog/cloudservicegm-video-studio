@@ -29,40 +29,37 @@ jobs:
         run: |
           python -m py_compile manual_studio_server.py build_manual_video.py transcript_utils.py build_video.py
           find manual_compositions -name design.py -print0 | xargs -0 -r python -m py_compile
-      - name: Inspect official cPanel screenshot responses
+      - name: Verify official cPanel screenshots and resolution
         run: |
           python - <<'PY'
-          import time, urllib.request
-          from pathlib import Path
-          outdir=Path("cpanel-screenshots")
-          outdir.mkdir(exist_ok=True)
+          import struct, time, urllib.request
           sources = {
-              "unified-interface": "https://support.cpanel.net/hc/article_attachments/39103254642583",
-              "domain-selection": "https://support.cpanel.net/hc/article_attachments/41133286120215",
-              "lets-encrypt-selection": "https://support.cpanel.net/hc/article_attachments/41133286120471",
+              "unified-interface": ("https://support.cpanel.net/hc/article_attachments/39103254642583", (1351, 1107)),
+              "domain-selection": ("https://support.cpanel.net/hc/article_attachments/41133286120215", (2420, 1170)),
+              "lets-encrypt-selection": ("https://support.cpanel.net/hc/article_attachments/41133286120471", (2402, 290)),
           }
-          for name, url in sources.items():
-              request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 CloudServiceGM-VideoStudio/1.0", "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"})
+          png_signature = bytes.fromhex("89504e470d0a1a0a")
+          for name, (url, expected) in sources.items():
+              request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 CloudServiceGM-VideoStudio/1.0"})
               for attempt in range(3):
                   try:
                       with urllib.request.urlopen(request, timeout=45) as response:
                           data = response.read()
-                          print(f"CPANEL_ASSET {name} status={response.status} type={response.headers.get('Content-Type')} bytes={len(data)} final_url={response.geturl()}")
-                          print(f"CPANEL_ASSET_PREFIX {name} {data[:48].hex()} {data[:120]!r}")
-                          (outdir / f"{name}.png").write_bytes(data)
+                          content_type = response.headers.get("Content-Type", "")
                       break
                   except Exception as exc:
-                      print(f"CPANEL_ASSET_RETRY {name} attempt={attempt+1} error={exc}")
                       if attempt == 2:
-                          raise
+                          raise SystemExit(f"Could not download official cPanel screenshot {name}: {exc}")
                       time.sleep(2 ** attempt)
+              if not data.startswith(png_signature):
+                  raise SystemExit(f"cPanel source {name} did not return a PNG image (type={content_type}).")
+              width, height = struct.unpack(">II", data[16:24])
+              if (width, height) != expected:
+                  raise SystemExit(f"cPanel screenshot {name} dimensions changed: {width}x{height}, expected {expected[0]}x{expected[1]}. Re-review framing.")
+              if len(data) < 10000:
+                  raise SystemExit(f"cPanel screenshot {name} is unexpectedly small ({len(data)} bytes).")
+              print(f"OFFICIAL_CPANEL_IMAGE_OK {name} {width}x{height} {len(data)} bytes")
           PY
-      - name: Upload real cPanel screenshots for visual QA
-        uses: actions/upload-artifact@v4
-        with:
-          name: cpanel-official-screenshot-preview
-          path: cpanel-screenshots/*.png
-          retention-days: 1
       - name: Validate registry and execute each composition design
         run: |
           python - <<'PY'
