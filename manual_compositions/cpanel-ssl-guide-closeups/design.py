@@ -198,7 +198,7 @@ def _css():
       background:#76efcf;box-shadow:0 0 13px #76efcf
     }
     .cp-frame{
-      position:relative;width:100%;height:750px;padding:12px;
+      position:relative;width:100%;height:600px;padding:10px;
       border-radius:24px;border:2px solid rgba(122,221,238,.82);
       background:linear-gradient(145deg,#172d47,#081728);
       box-shadow:0 26px 82px rgba(0,0,0,.56),0 0 34px rgba(61,188,231,.18);
@@ -206,14 +206,14 @@ def _css():
     }
     .cp-viewport{
       position:relative;width:100%;height:100%;overflow:hidden;
-      border-radius:13px;background:#eef3f8
+      border-radius:13px;background:#fff
     }
     .cp-zoom{
       position:absolute;inset:0;width:100%;height:100%;
       transform-origin:50% 50%;will-change:transform
     }
     .cp-zoom img{
-      display:block;width:100%;height:100%;object-fit:cover;
+      display:block;width:100%;height:100%;object-fit:contain;
       object-position:center center;background:#fff
     }
     .cp-focus{
