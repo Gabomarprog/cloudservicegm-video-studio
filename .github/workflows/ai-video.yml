@@ -78,7 +78,7 @@ jobs:
           else
             echo "FFmpeg no está en la imagen; fijando el mirror oficial global de Ubuntu."
             if [ -f /etc/apt/apt-mirrors.txt ]; then
-              printf '%s\n' 'https://archive.ubuntu.com/ubuntu/ priority:1' | sudo tee /etc/apt/apt-mirrors.txt
+              printf '%s\tpriority:1\n' 'https://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt
               echo "Mirror APT seleccionado:"
               cat /etc/apt/apt-mirrors.txt
             fi
