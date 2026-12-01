@@ -113,7 +113,7 @@ def build_design(duration, words, groups, title):
             "target": (0.62, 0.48),
             "zoom": 1.6,
             "image_position": "center top",
-            "step": "CONFIGURACIÓN EN WHM"
+            "step": "AJUSTE DEL PROVEEDOR"
         },
     ]
 
@@ -259,7 +259,7 @@ def _visual(item):
     source = item["source"]
     step = item["step"]
     footnote = ""
-    if step == "CONFIGURACIÓN EN WHM":
+    if step == "AJUSTE DEL PROVEEDOR":
         footnote = '<div class="cp-footnote">Si falta el botón, el proveedor debe activar <strong>SSL Host Installer + AutoSSL + Let\'s Encrypt</strong></div>'
     elif step == "DOMINIO + DCV":
         footnote = '<div class="cp-footnote">La comprobación <strong>DCV</strong> confirma que el dominio puede validarse</div>'
@@ -283,11 +283,11 @@ def _animation(i, start, item):
     fx, fy, fw, fh = item["focus"]
     target_x, target_y = item.get("target", (0.5, 0.5))
     # Centra el area resaltada en una posicion visible del viewport.
-    # El marco del panel mide 976 x 580 px tras padding y borde.
+    # El marco del panel mide 976 x 576 px tras padding y borde.
     focus_cx = (fx + fw / 2) / 100
     focus_cy = (fy + fh / 2) / 100
     move_x = round(976 * (target_x - focus_cx * zoom))
-    move_y = round(580 * (target_y - focus_cy * zoom))
+    move_y = round(576 * (target_y - focus_cy * zoom))
     focus_in = start + .82
     focus_pulse = start + 1.55
     settle = start + 2.25
