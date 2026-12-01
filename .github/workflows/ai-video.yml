@@ -76,9 +76,10 @@ jobs:
           if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then
             echo "FFmpeg y FFprobe ya están disponibles en la imagen del runner."
           else
-            echo "FFmpeg no está en la imagen; intentando instalarlo con reintentos y tiempos limitados."
-            timeout 90s sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update
-            timeout 90s sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y ffmpeg
+            echo "FFmpeg no está en la imagen; instalando con más margen y reintentos."
+            APT_OPTS=(-o Acquire::Retries=5 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 -o DPkg::Use-Pty=0)
+            timeout --signal=TERM --kill-after=30s 600s sudo apt-get "${APT_OPTS[@]}" update
+            timeout --signal=TERM --kill-after=30s 600s sudo apt-get "${APT_OPTS[@]}" install -y --no-install-recommends ffmpeg
           fi
           ffmpeg -version
           ffprobe -version
