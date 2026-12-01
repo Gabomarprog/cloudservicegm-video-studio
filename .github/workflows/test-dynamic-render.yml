@@ -32,10 +32,18 @@ jobs:
         shell: bash
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
-            timeout 90s sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update
-            timeout 90s sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y ffmpeg
+            echo "Evitando el mirror Azure lento antes de instalar FFmpeg."
+            if [ -f /etc/apt/apt-mirrors.txt ]; then
+              sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+              cat /etc/apt/apt-mirrors.txt
+            fi
+            sudo dpkg --configure -a
+            APT_OPTS=(-o Acquire::Retries=5 -o Acquire::http::Timeout=60 -o Acquire::https::Timeout=60 -o DPkg::Use-Pty=0)
+            timeout --signal=TERM --kill-after=30s 600s sudo apt-get "${APT_OPTS[@]}" update
+            timeout --signal=TERM --kill-after=30s 600s sudo apt-get "${APT_OPTS[@]}" install -y --no-install-recommends ffmpeg
           fi
           ffmpeg -version
+          ffprobe -version
       - name: Install HyperFrames and motion dependencies
         run: npm install --no-save hyperframes@latest gsap @fontsource/anton@5.3.0
       - name: Create synthetic audio and test storyboard
