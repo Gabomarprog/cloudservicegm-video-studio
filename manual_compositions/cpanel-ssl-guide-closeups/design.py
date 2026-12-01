@@ -18,9 +18,9 @@ def build_design(duration, words, groups, title):
             "image": "unified-interface.png",
             "alt": "Captura oficial de cPanel de la interfaz unificada SSL/TLS Certificates",
             "source": "CPANEL SUPPORT · INTERFAZ UNIFICADA · 2026",
-            "focus": (1, 0, 8, 7),
-            "origin": "4% 4%",
-            "zoom": 2.6,
+            "focus": (0, 0, 10, 8),
+            "target": (0.30, 0.20),
+            "zoom": 1.55,
             "image_position": "center top",
             "step": "INTERFAZ REAL"
         },
@@ -31,9 +31,9 @@ def build_design(duration, words, groups, title):
             "image": "domain-selection.png",
             "alt": "Captura oficial de cPanel con la lista de dominios para AutoSSL",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
-            "focus": (2, 7, 30, 11),
-            "origin": "17% 12%",
-            "zoom": 1.75,
+            "focus": (1, 7, 42, 13),
+            "target": (0.48, 0.44),
+            "zoom": 1.45,
             "image_position": "left top",
             "step": "PREPARA EL DOMINIO"
         },
@@ -44,8 +44,8 @@ def build_design(duration, words, groups, title):
             "image": "unified-interface.png",
             "alt": "Captura oficial de la página unificada SSL/TLS Certificates de cPanel",
             "source": "CPANEL SUPPORT · INTERFAZ 134+",
-            "focus": (82, 42, 17, 10),
-            "origin": "90% 47%",
+            "focus": (83, 42, 16, 10),
+            "target": (0.58, 0.48),
             "zoom": 2.2,
             "image_position": "center top",
             "step": "SECURITY → SSL/TLS"
@@ -57,10 +57,10 @@ def build_design(duration, words, groups, title):
             "image": "domain-selection.png",
             "alt": "Captura oficial cPanel 134 mostrando la selección del dominio para AutoSSL",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
-            "focus": (2, 18, 3.8, 70),
-            "origin": "4% 54%",
-            "zoom": 2.2,
-            "image_position": "left center",
+            "focus": (2, 22, 7, 24),
+            "target": (0.28, 0.48),
+            "zoom": 1.9,
+            "image_position": "left top",
             "step": "DOMINIO + DCV"
         },
         {
@@ -70,9 +70,9 @@ def build_design(duration, words, groups, title):
             "image": "lets-encrypt-selection.png",
             "alt": "Captura oficial de cPanel donde se selecciona el certificado gratuito Let's Encrypt",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
-            "focus": (17, 28, 80, 40),
-            "origin": "58% 50%",
-            "zoom": 1.25,
+            "focus": (8, 34, 88, 42),
+            "target": (0.50, 0.50),
+            "zoom": 1.15,
             "image_position": "right center",
             "step": "LET'S ENCRYPT"
         },
@@ -83,22 +83,22 @@ def build_design(duration, words, groups, title):
             "image": "domain-selection.png",
             "alt": "Captura oficial de cPanel 134 con la selección de dominios que inicia la validación DCV",
             "source": "CPANEL SUPPORT · 16 JUL 2026",
-            "focus": (2, 18, 3.8, 70),
-            "origin": "4% 54%",
+            "focus": (2, 22, 7, 24),
+            "target": (0.30, 0.48),
             "zoom": 1.8,
-            "image_position": "left center",
+            "image_position": "left top",
             "step": "VALIDACIÓN DCV"
         },
         {
             "label": "COMPROBACIÓN FINAL",
             "headline": "REVISA EL ESTADO DEL SSL",
-            "detail": "En la interfaz unificada puedes comprobar el certificado y su estado",
+            "detail": "La pestaña Status muestra los dominios y los detalles de sus certificados",
             "image": "unified-interface.png",
-            "alt": "Captura oficial cPanel de la interfaz unificada de certificados y estado SSL",
-            "source": "CPANEL SUPPORT · 2026",
-            "focus": (8, 1, 7, 7),
-            "origin": "11% 4%",
-            "zoom": 3.0,
+            "alt": "Captura oficial cPanel 134+ mostrando la pestaña Status en SSL/TLS Certificates",
+            "source": "CPANEL SUPPORT · INTERFAZ 134+",
+            "focus": (8, 0, 10, 8),
+            "target": (0.32, 0.18),
+            "zoom": 1.8,
             "image_position": "center top",
             "step": "ESTADO DEL CERTIFICADO"
         },
@@ -109,9 +109,9 @@ def build_design(duration, words, groups, title):
             "image": "unified-interface.png",
             "alt": "Captura oficial de la opción Let's Encrypt en la interfaz unificada de cPanel",
             "source": "CPANEL SUPPORT · REQUISITOS DEL PROVEEDOR",
-            "focus": (82, 42, 17, 10),
-            "origin": "90% 47%",
-            "zoom": 1.5,
+            "focus": (83, 42, 16, 10),
+            "target": (0.62, 0.48),
+            "zoom": 1.6,
             "image_position": "center top",
             "step": "CONFIGURACIÓN EN WHM"
         },
@@ -279,8 +279,15 @@ def _visual(item):
 
 
 def _animation(i, start, item):
-    origin = item["origin"]
     zoom = item["zoom"]
+    fx, fy, fw, fh = item["focus"]
+    target_x, target_y = item.get("target", (0.5, 0.5))
+    # Centra el area resaltada en una posicion visible del viewport.
+    # El marco del panel mide 976 x 580 px tras padding y borde.
+    focus_cx = (fx + fw / 2) / 100
+    focus_cy = (fy + fh / 2) / 100
+    move_x = round(976 * (target_x - focus_cx * zoom))
+    move_y = round(580 * (target_y - focus_cy * zoom))
     focus_in = start + .82
     focus_pulse = start + 1.55
     settle = start + 2.25
@@ -295,7 +302,7 @@ def _animation(i, start, item):
         f'{{scale:.72,autoAlpha:0}},'
         f'{{scale:1,autoAlpha:1,duration:.45,ease:"back.out(1.8)"}},{start+.42:.3f});',
         f'tl.to("#manual-scene-{i} .cp-zoom",'
-        f'{{scale:{zoom},transformOrigin:"{origin}",duration:1.05,ease:"power2.inOut"}},{focus_in:.3f});',
+        f'{{scale:{zoom},x:{move_x},y:{move_y},transformOrigin:"0% 0%",duration:1.05,ease:"power2.inOut"}},{focus_in:.3f});',
         f'tl.to("#manual-scene-{i} .cp-focus",'
         f'{{autoAlpha:1,scale:1,duration:.42,ease:"power2.out"}},{focus_in+.35:.3f});',
         f'tl.to("#manual-scene-{i} .cp-focus",'
