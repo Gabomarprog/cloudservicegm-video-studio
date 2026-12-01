@@ -39,9 +39,9 @@ jobs:
               "lets-encrypt-selection": "https://support.cpanel.net/hc/article_attachments/41133286120471",
           }
           def image_size(data):
-              if data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+              if data.startswith(bytes.fromhex("89504e470d0a1a0a")):
                   return struct.unpack(">II", data[16:24])
-              if data[:3] == b"\\xff\\xd8\\xff":
+              if data[:3] == bytes.fromhex("ffd8ff"):
                   pos = 2
                   while pos < len(data) - 9:
                       if data[pos] != 0xff:
