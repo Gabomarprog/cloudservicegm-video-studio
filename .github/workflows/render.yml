@@ -40,7 +40,7 @@ jobs:
         run: |
           echo "Fijando el mirror oficial global de Ubuntu antes de instalar herramientas de render."
           if [ -f /etc/apt/apt-mirrors.txt ]; then
-            printf '%s\n' 'https://archive.ubuntu.com/ubuntu/ priority:1' | sudo tee /etc/apt/apt-mirrors.txt
+            printf '%s\tpriority:1\n' 'https://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt
             cat /etc/apt/apt-mirrors.txt
           fi
           sudo dpkg --configure -a
