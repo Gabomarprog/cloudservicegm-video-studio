@@ -1,0 +1,17 @@
+En el video anterior vimos que puedes conseguir un certificado SSL sin pagar por su emisión. Ahora vamos a ver cómo hacerlo desde cPanel.
+
+Primero, tu dominio debe apuntar correctamente a la dirección IP de tu servidor.
+
+Después, entra en Seguridad y abre SSL/TLS Certificates.
+
+En la interfaz actual, selecciona la pestaña Wizard y busca la opción Let's Encrypt Certificate.
+
+Desde allí puedes solicitar el certificado para tu dominio. cPanel realizará la validación y, si todo está correcto, instalará el certificado.
+
+Después puedes comprobar su estado y verificar que tu página ya funciona con HTTPS.
+
+¿No aparece la opción de Let's Encrypt? Tu proveedor debe habilitar AutoSSL y configurar Let's Encrypt como proveedor de certificados para tu cuenta.
+
+Y recuerda: el certificado puede costar cero dólares, aunque el VPS y la licencia de cPanel son servicios aparte.
+
+¿Te gustaría que después hagamos el mismo procedimiento con aaPanel?
