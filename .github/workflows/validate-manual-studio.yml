@@ -108,6 +108,33 @@ jobs:
               assert marker in template,marker
           print("MANUAL_TEMPLATE_MARKERS_OK")
           PY
+      - name: Smoke-test manual composition subcomposition structure
+        run: |
+          python - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          import sys
+          import build_manual_video as builder
+          sys.argv = ["build_manual_video.py", "--help"]
+          # Import-only smoke test: validate a complete hand-authored scene package
+          # with realistic timeline duration without invoking audio download/mixing.
+          package = Path("manual_compositions/cpanel-ssl-guide-closeups")
+          design_mod = builder.load_design(package)
+          duration = 55.733
+          design = design_mod.build_design(duration, [], [], "cPanel SSL tutorial")
+          css, parent_html, parent_timeline, events, children = builder.validate_design(design, duration)
+          assert len(children) == len(design["scenes"]), (len(children),len(design["scenes"]))
+          assert "data-composition-src=" in parent_html
+          assert "<section" not in parent_html and "<div" not in parent_html
+          for i, scene in enumerate(design["scenes"]):
+              cid = f"manual-scene-{i}"
+              html = children[f"compositions/{cid}.html"]
+              assert f'<template id="{cid}-template">' in html, cid
+              assert f'data-composition-id="{cid}"' in html, cid
+              assert f'window.__timelines["{cid}"]' in html, cid
+              assert "</template>" in html
+          print("MANUAL_SUBCOMPOSITIONS_OK",len(children))
+          PY
       - name: Check builder CLI
         run: python build_manual_video.py --help
       - name: Confirm the three render paths remain separate
