@@ -71,6 +71,7 @@ def validate_design(design, duration):
     previous_end = 0.0
     html_parts = []
     animation_parts = []
+    subcomposition_files = {}
     for index, scene in enumerate(scenes):
         if not isinstance(scene, dict):
             raise RuntimeError(f"La escena {index + 1} no es válida.")
@@ -97,24 +98,41 @@ def validate_design(design, duration):
         label = html.escape(str(scene.get("label") or f"ESCENA {index + 1}")[:60])
         headline = html.escape(str(scene.get("headline") or "")[:100])
         detail = html.escape(str(scene.get("detail") or "")[:180])
-        html_parts.append(
-            f'<section class="manual-scene" id="{scene_id}" data-start="{start:.3f}" data-duration="{end-start:.3f}">'
+        scene_body = (
             f'<div class="manual-scene-kicker">{label}</div>'
             f'<div class="manual-scene-headline">{headline}</div>'
             f'<div class="manual-scene-detail">{detail}</div>'
             f'<div class="manual-scene-inner">{visual}</div>'
             f'<div class="manual-scene-index">{index+1:02d} / {len(scenes):02d}</div>'
-            f'</section>'
         )
-        animation_parts.append(
-            f'tl.set("#{scene_id}",{{autoAlpha:1,scale:1}},{start:.3f});' + animation
-        )
-        if index < len(scenes) - 1:
-            next_start = float(scenes[index + 1].get("start", end))
-            animation_parts.append(
-                f'tl.to("#{scene_id}",{{autoAlpha:0,scale:.975,duration:.34,ease:"power2.in"}},{max(start,next_start-.22):.3f});'
-            )
 
+        # Every visual scene is mounted as its own HyperFrames sub-composition.
+        # This keeps the root timeline flat and avoids nested timeline elements.
+        html_parts.append(
+            f'<div id="{scene_id}" data-composition-id="{scene_id}" '
+            f'data-composition-src="compositions/{scene_id}.html" '
+            f'data-start="{start:.3f}" data-duration="{end-start:.3f}" '
+            f'data-track-index="1" data-width="1080" data-height="1920"></div>'
+        )
+
+        # Scene animation strings use root-timeline timestamps. Convert them to
+        # local child-composition time so zooms and callouts start at scene 0.
+        shifted_animation = re.sub(
+            r'(?<=\}),([0-9]+\.[0-9]+)\);',
+            lambda m: f',{max(0.0, float(m.group(1)) - start):.3f});',
+            animation,
+        )
+        child_html = (
+            f'<template id="{scene_id}-template">\n'
+            f'<div id="{scene_id}" class="manual-scene" data-composition-id="{scene_id}" '
+            f'data-width="1080" data-height="1920">{scene_body}</div>\n'
+            f'<script>\nconst sceneTl=gsap.timeline({{paused:true}});\n'
+            f'sceneTl.set("#{scene_id}",{{autoAlpha:1,scale:1}},0);\n'
+            f'{shifted_animation}\n'
+            f'window.__timelines=window.__timelines||{{}};window.__timelines["{scene_id}"]=sceneTl;\n'
+            f'</script>\n</template>\n'
+        )
+        subcomposition_files[f"compositions/{scene_id}.html"] = child_html
     if previous_end < duration - 0.55:
         raise RuntimeError("El diseño termina demasiado antes de que termine la narración.")
 
@@ -136,7 +154,7 @@ def validate_design(design, duration):
             "gain_db": gain,
         })
 
-    return css, "\n".join(html_parts), "\n".join(animation_parts), checked_events
+    return css, "\n".join(html_parts), "\n".join(animation_parts), checked_events, subcomposition_files
 
 def main():
     parser = argparse.ArgumentParser()
@@ -162,7 +180,7 @@ def main():
 
     module = load_design(package_dir)
     design = module.build_design(duration, words, groups, args.title)
-    css, scene_html, scene_anims, events = validate_design(design, duration)
+    css, scene_html, scene_anims, events, subcomposition_files = validate_design(design, duration)
 
     captions = []
     caption_anims = []
@@ -201,6 +219,11 @@ def main():
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(template, encoding="utf-8")
+    composition_root = output.parent
+    for relative_path, composition_html in subcomposition_files.items():
+        target = composition_root / relative_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(composition_html, encoding="utf-8")
     print(
         f"Diseño manual '{args.composition}': {len(design['scenes'])} escenas, "
         f"{len(words)} palabras, {duration:.1f}s."
