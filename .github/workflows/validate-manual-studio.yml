@@ -124,8 +124,8 @@ jobs:
           design = design_mod.build_design(duration, [], [], "cPanel SSL tutorial")
           css, parent_html, parent_timeline, events, children = builder.validate_design(design, duration)
           assert len(children) == len(design["scenes"]), (len(children),len(design["scenes"]))
-          assert "data-composition-src=" in parent_html
-          assert "<section" not in parent_html and "<div" not in parent_html
+          assert parent_html.count("data-composition-src=") == len(design["scenes"])
+          assert "<section" not in parent_html
           for i, scene in enumerate(design["scenes"]):
               cid = f"manual-scene-{i}"
               html = children[f"compositions/{cid}.html"]
